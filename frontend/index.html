@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Saathi – AI Voice Assistant for India</title>
+  <meta name="description" content="Voice Saathi: AI-powered voice assistant for India. Speak Hindi, Hinglish, English or Bhojpuri to get help with scholarships, farming, healthcare and more.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-block">
+        <div class="logo-icon">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#lg1)"/>
+            <path d="M18 8c-2.2 0-4 1.8-4 4v7c0 2.2 1.8 4 4 4s4-1.8 4-4v-7c0-2.2-1.8-4-4-4z" fill="white"/>
+            <path d="M12 17c0 3.3 2.7 6 6 6s6-2.7 6-6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <line x1="18" y1="23" x2="18" y2="27" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <line x1="14" y1="27" x2="22" y2="27" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <defs><linearGradient id="lg1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#6366F1"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">Voice Saathi</span>
+          <span class="logo-tag">🇮🇳 AI Voice Companion</span>
+        </div>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a class="nav-item active" data-view="home" href="#">
+        <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+      </a>
+      <a class="nav-item" data-view="chat" href="#">
+        <span class="nav-icon">🤖</span><span class="nav-label">AI Assistant</span>
+        <span class="nav-badge" id="chatBadge" style="display:none">0</span>
+      </a>
+      <a class="nav-item" data-view="history" href="#">
+        <span class="nav-icon">📜</span><span class="nav-label">Chat History</span>
+      </a>
+
+      <div class="nav-section-label">Smart Tools</div>
+      <a class="nav-item" data-view="schemes" href="#">
+        <span class="nav-icon">🎯</span><span class="nav-label">Scheme Finder</span>
+      </a>
+      <a class="nav-item" data-view="simplifier" href="#">
+        <span class="nav-icon">📄</span><span class="nav-label">Doc Simplifier</span>
+      </a>
+      <a class="nav-item" data-view="helplines" href="#">
+        <span class="nav-icon">📞</span><span class="nav-label">India Helplines</span>
+      </a>
+
+      <div class="nav-section-label">Services</div>
+      <a class="nav-item" data-view="chat" data-prompt="Mujhe scholarship aur education ke baare mein help chahiye" href="#">
+        <span class="nav-icon">🎓</span><span class="nav-label">Education & Scholarship</span>
+      </a>
+      <a class="nav-item" data-view="chat" data-prompt="Job interview preparation aur career guidance chahiye" href="#">
+        <span class="nav-icon">💼</span><span class="nav-label">Jobs & Career</span>
+      </a>
+      <a class="nav-item" data-view="chat" data-prompt="Ayushman Bharat aur healthcare schemes ke baare mein batao" href="#">
+        <span class="nav-icon">🏥</span><span class="nav-label">Healthcare Guidance</span>
+      </a>
+      <a class="nav-item" data-view="chat" data-prompt="Sarkari yojana aur government schemes ki jankari chahiye" href="#">
+        <span class="nav-icon">🏛️</span><span class="nav-label">Government Services</span>
+      </a>
+      <a class="nav-item" data-view="chat" data-prompt="PM Kisan Samman Nidhi aur farming schemes ke baare mein batao" href="#">
+        <span class="nav-icon">🌾</span><span class="nav-label">Agriculture</span>
+      </a>
+
+      <div class="nav-section-label">Account</div>
+      <a class="nav-item" data-view="settings" href="#">
+        <span class="nav-icon">⚙️</span><span class="nav-label">Settings</span>
+      </a>
+      <a class="nav-item" data-view="about" href="#">
+        <span class="nav-icon">ℹ️</span><span class="nav-label">About Us</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="health-pill" id="healthPill">
+        <span class="health-dot" id="healthDot"></span>
+        <span id="healthLabel">Connecting...</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══ SIDEBAR OVERLAY (mobile) ═══ -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ═══ MAIN AREA ═══ -->
+  <div class="app-wrapper">
+
+    <!-- TOP NAV -->
+    <header class="topnav">
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topnav-title" id="topnavTitle">Home</div>
+      <div class="topnav-right">
+        <!-- Language Quick Selector -->
+        <div class="lang-selector-wrap">
+          <select id="globalLangSelect" class="lang-select" aria-label="Select language">
+            <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+            <option value="hinglish">🇮🇳 Hinglish</option>
+            <option value="en">🌐 English (India)</option>
+            <option value="bho">🇮🇳 भोजपुरी (Bhojpuri)</option>
+            <option value="bn">🇮🇳 বাংলা (Bengali)</option>
+            <option value="mr">🇮🇳 मराठी (Marathi)</option>
+            <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+            <option value="te">🇮🇳 తెలుగు (Telugu)</option>
+            <option value="gu">🇮🇳 ગુજરાતી (Gujarati)</option>
+            <option value="kn">🇮🇳 ಕನ್ನಡ (Kannada)</option>
+            <option value="ml">🇮🇳 മലയാളം (Malayalam)</option>
+            <option value="pa">🇮🇳 ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="or">🇮🇳 ଓଡ଼ିଆ (Odia)</option>
+            <option value="ur">🇮🇳 اردو (Urdu)</option>
+          </select>
+        </div>
+        <!-- Voice Status Badge -->
+        <div class="voice-badge idle" id="voiceBadge">
+          <span class="vb-dot"></span>
+          <span class="vb-text" id="voiceBadgeText">Ready</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══ VIEWS ═══ -->
+    <main class="main-content">
+
+      <!-- ─── HOME VIEW ─── -->
+      <section class="view active" id="view-home">
+        <div class="home-wrap">
+
+          <!-- Welcome Bar -->
+          <div class="welcome-bar">
+            <div class="welcome-left">
+              <h1 class="welcome-title" id="welcomeTitle">नमस्ते! 🙏</h1>
+              <p class="welcome-sub" id="welcomeSub">मैं Voice Saathi हूँ — आपका स्मार्ट AI सहायक। बोलकर या लिखकर अपना सवाल पूछें।</p>
+            </div>
+          </div>
+
+          <!-- IMPACT / CAPABILITY STRIP -->
+          <div class="stats-strip">
+            <div class="stat-pill-card">
+              <span class="spc-icon">🗣️</span>
+              <div>
+                <div class="spc-val">14 Languages</div>
+                <div class="spc-lbl">Pan-India Regional Support</div>
+              </div>
+            </div>
+            <div class="stat-pill-card">
+              <span class="spc-icon">🎙️</span>
+              <div>
+                <div class="spc-val">Voice-First</div>
+                <div class="spc-lbl">Real-time STT &amp; Natural TTS</div>
+              </div>
+            </div>
+            <div class="stat-pill-card">
+              <span class="spc-icon">🛡️</span>
+              <div>
+                <div class="spc-val">Verified Info</div>
+                <div class="spc-lbl">Official .gov.in Portals</div>
+              </div>
+            </div>
+            <div class="stat-pill-card">
+              <span class="spc-icon">⚡</span>
+              <div>
+                <div class="spc-val">Multi-Turn AI</div>
+                <div class="spc-lbl">Context-Aware Memory</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HERO MIC SECTION -->
+          <div class="hero-section">
+            <div class="hero-mic-container">
+              <!-- Animated rings -->
+              <div class="mic-ring r3" id="ring3"></div>
+              <div class="mic-ring r2" id="ring2"></div>
+              <div class="mic-ring r1" id="ring1"></div>
+              <!-- Main Mic Button -->
+              <button class="hero-mic-btn" id="heroMicBtn" aria-label="Start voice input">
+                <svg class="mic-svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                  <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                </svg>
+                <div class="mic-glow"></div>
+              </button>
+            </div>
+
+            <!-- Status Label -->
+            <div class="mic-status-block">
+              <div class="mic-label" id="micLabel">माइक दबाएं और बोलें</div>
+              <!-- Waveform visualizer (shown when listening) -->
+              <div class="waveform" id="waveform" style="display:none">
+                <span class="wave-bar"></span><span class="wave-bar"></span>
+                <span class="wave-bar"></span><span class="wave-bar"></span>
+                <span class="wave-bar"></span><span class="wave-bar"></span>
+                <span class="wave-bar"></span><span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+              </div>
+              <!-- Interim transcript -->
+              <div class="interim-pill" id="interimPill" style="display:none">
+                <span class="interim-live">●</span>
+                <span id="interimText">सुन रहे हैं...</span>
+              </div>
+              <!-- Stop btn -->
+              <button class="stop-btn" id="heroStopBtn" style="display:none" onclick="stopListening()">
+                ⏹ Stop Listening
+              </button>
+            </div>
+
+            <!-- Language Pills -->
+            <div class="lang-pills-row">
+              <button class="lang-pill active" data-lang="hi">🇮🇳 हिन्दी</button>
+              <button class="lang-pill" data-lang="hinglish">Hinglish</button>
+              <button class="lang-pill" data-lang="en">English</button>
+              <button class="lang-pill" data-lang="bho">भोजपुरी</button>
+              <button class="lang-pill" data-lang="bn">বাংলা</button>
+              <button class="lang-pill" data-lang="mr">मराठी</button>
+              <button class="lang-pill" data-lang="ta">தமிழ்</button>
+              <button class="lang-pill" data-lang="te">తెలుగు</button>
+              <button class="lang-pill" data-lang="gu">ગુજરાતી</button>
+              <button class="lang-pill" data-lang="kn">ಕನ್ನಡ</button>
+              <button class="lang-pill" data-lang="ml">മലയാളം</button>
+              <button class="lang-pill" data-lang="pa">ਪੰਜਾਬੀ</button>
+              <button class="lang-pill" data-lang="or">ଓଡ଼ିଆ</button>
+              <button class="lang-pill" data-lang="ur">اردو</button>
+            </div>
+
+            <!-- Text fallback input -->
+            <div class="hero-text-input-wrap">
+              <form id="homeSearchForm">
+                <div class="hero-input-box">
+                  <span class="hero-input-icon">✍️</span>
+                  <input type="text" id="homeSearchInput" placeholder="Ya yahan apna sawal likhein... (e.g. Scholarship kaise milegi?)" autocomplete="off">
+                  <button type="submit" class="hero-send-btn" aria-label="Send">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                  </button>
+                </div>
+              </form>
+              <div class="quick-demo-row">
+                <span class="quick-demo-label">Try asking:</span>
+                <button type="button" class="quick-demo-chip" data-prompt="Mujhe scholarship ke liye apply karna hai. Kaise karun?">🎓 NSP Scholarship</button>
+                <button type="button" class="quick-demo-chip" data-prompt="PM Kisan Samman Nidhi Yojana ki kist kaise check karein?">🌾 PM-KISAN ₹6000</button>
+                <button type="button" class="quick-demo-chip" data-prompt="Ayushman Bharat Golden Card kaise banwayein?">🏥 Ayushman Card</button>
+                <button type="button" class="quick-demo-chip" data-prompt="Job interview ke liye introduce yourself kaise bolein?">💼 Interview Prep</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SERVICE CARDS -->
+          <div class="section-header">
+            <h2 class="section-title">Popular Services</h2>
+            <button class="section-link" data-view="chat" id="goToAssistant">Open AI Assistant →</button>
+          </div>
+          <div class="service-cards-grid" id="serviceCardsGrid">
+            <!-- Populated by JS from /api/chat/suggestions -->
+          </div>
+
+          <!-- RECENT CONVERSATIONS -->
+          <div class="section-header" style="margin-top:2rem">
+            <h2 class="section-title">Recent Conversations</h2>
+            <button class="section-link" id="newChatHome">+ New Chat</button>
+          </div>
+          <div class="recent-list" id="recentList">
+            <div class="empty-state">
+              <span class="empty-icon">💬</span>
+              <p>Koi purani baatcheet nahi hai.<br>Mic ya text se pehla sawal poochein!</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ─── CHAT VIEW ─── -->
+      <section class="view" id="view-chat">
+        <div class="chat-layout">
+
+          <!-- Chat Header -->
+          <div class="chat-header">
+            <div class="chat-header-left">
+              <div class="chat-avatar">🤖</div>
+              <div>
+                <div class="chat-title">Voice Saathi AI</div>
+                <div class="chat-meta-row">
+                  <span class="meta-chip lang-chip" id="chatLangChip">हिन्दी</span>
+                  <span class="meta-chip model-chip" id="chatModelChip">Gemini AI</span>
+                  <span class="meta-chip voice-chip" id="chatVoiceChip" title="Toggle auto-voice">🔊 Voice On</span>
+                </div>
+              </div>
+            </div>
+            <div class="chat-header-actions">
+              <button class="chat-action-btn" id="stopAudioBtn" style="display:none" title="Stop speaking">⏹ Stop</button>
+              <button class="chat-action-btn" id="exportChatBtn" title="Download chat transcript">⬇ Export</button>
+              <button class="chat-action-btn" id="newChatBtn" title="New conversation">➕ New</button>
+              <button class="chat-action-btn danger" id="clearChatBtn" title="Clear chat">🗑 Clear</button>
+            </div>
+          </div>
+
+          <!-- Messages Area -->
+          <div class="messages-area" id="messagesArea">
+            <!-- Welcome bubble -->
+            <div class="msg-row assistant-row" id="welcomeMsgRow">
+              <div class="msg-avatar ai-avatar">
+                <svg viewBox="0 0 36 36" fill="none" width="36" height="36">
+                  <rect width="36" height="36" rx="10" fill="url(#lg2)"/>
+                  <path d="M18 8c-2.2 0-4 1.8-4 4v7c0 2.2 1.8 4 4 4s4-1.8 4-4v-7c0-2.2-1.8-4-4-4z" fill="white"/>
+                  <path d="M12 17c0 3.3 2.7 6 6 6s6-2.7 6-6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="18" y1="23" x2="18" y2="27" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="14" y1="27" x2="22" y2="27" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                  <defs><linearGradient id="lg2" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#6366F1"/></linearGradient></defs>
+                </svg>
+              </div>
+              <div class="msg-bubble ai-bubble">
+                <div class="msg-sender">Voice Saathi</div>
+                <div class="msg-text" id="welcomeMsgText">
+                  Namaste! 🙏 Main <strong>Voice Saathi</strong> hoon — aapka AI assistant.<br><br>
+                  Aap mujhse <strong>Scholarships</strong>, <strong>Kisan Yojana</strong>, <strong>Ayushman Bharat</strong>, <strong>Job Interviews</strong> ya kisi bhi vishay par bol kar ya likh kar pooch sakte hain.
+                </div>
+                <div class="msg-toolbar">
+                  <button class="msg-btn" onclick="speakText(document.getElementById('welcomeMsgText').innerText)">🔊 Sunein</button>
+                  <button class="msg-btn" onclick="copyText(document.getElementById('welcomeMsgText').innerText)">📋 Copy</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Follow-up chips -->
+          <div class="followup-bar" id="followupBar" style="display:none">
+            <span class="followup-label">Agla sawal:</span>
+            <div class="followup-chips" id="followupChips"></div>
+          </div>
+
+          <!-- Recording banner -->
+          <div class="rec-banner" id="recBanner" style="display:none">
+            <div class="rec-pulse"></div>
+            <span>Listening... <strong id="bannerInterim">Aap bol rahe hain...</strong></span>
+            <button class="rec-stop-btn" onclick="stopListening()">Finish ✓</button>
+          </div>
+
+          <!-- Chat Input Dock -->
+          <div class="chat-dock">
+            <form class="dock-form" id="chatForm">
+              <button type="button" class="dock-mic-btn" id="dockMicBtn" aria-label="Voice input">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                  <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                  <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                </svg>
+              </button>
+              <div class="dock-input-wrap">
+                <textarea id="chatTextarea" rows="1" placeholder="Bol kar poochein ya yahan likhein..."></textarea>
+              </div>
+              <button type="submit" class="dock-send-btn" aria-label="Send">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+              </button>
+            </form>
+            <p class="dock-hint">Enter to send • Shift+Enter for new line • Mic button to speak</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ─── HISTORY VIEW ─── -->
+      <section class="view" id="view-history">
+        <div class="content-page">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Chat History</h2>
+              <p class="page-sub">Aapki sabhi purani baatcheet yahan saved hai</p>
+            </div>
+            <button class="danger-btn" id="clearAllHistoryBtn">🗑 Clear All</button>
+          </div>
+          <div id="historyFullList">
+            <div class="empty-state">
+              <span class="empty-icon">📜</span>
+              <p>Koi purani baatcheet nahi hai.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── SCHEME FINDER VIEW ─── -->
+      <section class="view" id="view-schemes">
+        <div class="content-page">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">🎯 Smart Scheme Eligibility Finder</h2>
+              <p class="page-sub">Apni profile batayein aur turant dekhein ki aap kin sarkari yojanaon ke liye eligible hain</p>
+            </div>
+          </div>
+
+          <form class="scheme-form-card" id="schemeFinderForm">
+            <div class="scheme-inputs-grid">
+              <div class="sf-field">
+                <label for="sfRole">Aapka Category / Role</label>
+                <select id="sfRole" class="settings-select">
+                  <option value="student">🎓 Student / Chhatra</option>
+                  <option value="farmer">🌾 Farmer / Kisan</option>
+                  <option value="business">🏪 Small Business / Shopkeeper</option>
+                  <option value="senior">👵 Senior Citizen (60+)</option>
+                  <option value="jobseeker">💼 Job Seeker / Youth</option>
+                  <option value="women">👩 Women / Mahila</option>
+                </select>
+              </div>
+              <div class="sf-field">
+                <label for="sfIncome">Family Annual Income</label>
+                <select id="sfIncome" class="settings-select">
+                  <option value="low">Below ₹2.5 Lakh / year</option>
+                  <option value="mid">₹2.5 Lakh – ₹8 Lakh / year</option>
+                  <option value="high">Above ₹8 Lakh / year</option>
+                </select>
+              </div>
+              <div class="sf-field">
+                <label for="sfState">State / Region</label>
+                <select id="sfState" class="settings-select">
+                  <option value="All India">🇮🇳 Pan-India (Central Govt)</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                  <option value="Bihar">Bihar</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Rajasthan">Rajasthan</option>
+                  <option value="Tamil Nadu">Tamil Nadu</option>
+                  <option value="West Bengal">West Bengal</option>
+                  <option value="Karnataka">Karnataka</option>
+                  <option value="Gujarat">Gujarat</option>
+                </select>
+              </div>
+            </div>
+            <div class="sf-actions">
+              <button type="submit" class="primary-cta-btn">🔍 Find Eligible Schemes</button>
+              <button type="button" class="secondary-cta-btn" id="sfAskAiBtn">🤖 Ask AI for Detailed Plan</button>
+            </div>
+          </form>
+
+          <div class="scheme-results-grid" id="schemeResultsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ─── DOC SIMPLIFIER VIEW ─── -->
+      <section class="view" id="view-simplifier">
+        <div class="content-page">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">📄 Document &amp; Notice Simplifier</h2>
+              <p class="page-sub">Kisi bhi mushkil sarkari notice, form rule ya letter ko apni bhasha mein aasan shabdon mein samjhein aur sunein</p>
+            </div>
+          </div>
+
+          <div class="simplifier-card">
+            <div class="sample-notices-row">
+              <span class="quick-demo-label">Sample Notices:</span>
+              <button type="button" class="quick-demo-chip sample-notice-btn" data-sample="nsp">🎓 NSP OTR Notice</button>
+              <button type="button" class="quick-demo-chip sample-notice-btn" data-sample="kyc">🌾 PM-KISAN e-KYC Alert</button>
+              <button type="button" class="quick-demo-chip sample-notice-btn" data-sample="ayushman">🏥 Hospital Eligibility Rule</button>
+            </div>
+            <textarea id="simplifierInput" class="simplifier-textarea" rows="5" placeholder="Yahan koi bhi English ya mushkil Hindi notice, circular, ya form text paste karein..."></textarea>
+            <div class="sf-actions">
+              <button type="button" class="primary-cta-btn" id="simplifyBtn">✨ Simplify &amp; Explain in Selected Language</button>
+              <button type="button" class="secondary-cta-btn" id="simplifySpeakBtn" style="display:none">🔊 Read Aloud</button>
+            </div>
+          </div>
+
+          <div class="simplifier-output-card" id="simplifierOutputCard" style="display:none">
+            <div class="msg-sender-row">
+              <div class="msg-sender">Voice Saathi Simplified Explanation</div>
+              <span class="msg-source-badge">✓ Easy Language</span>
+            </div>
+            <div class="msg-text" id="simplifierOutputText"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── HELPLINES VIEW ─── -->
+      <section class="view" id="view-helplines">
+        <div class="content-page">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">📞 Verified India Citizen Helplines</h2>
+              <p class="page-sub">Emergency aur sarkari sahayata ke liye official toll-free numbers</p>
+            </div>
+          </div>
+
+          <div class="helplines-grid">
+            <div class="helpline-card">
+              <div class="hl-num">112</div>
+              <h4>National Emergency</h4>
+              <p>Police, Fire, aur Ambulance ke liye ek hi national emergency number.</p>
+              <button class="lc-btn hl-ask-btn" data-prompt="112 emergency helpline kab aur kaise use karein?">Ask AI Guide →</button>
+            </div>
+            <div class="helpline-card">
+              <div class="hl-num">1930</div>
+              <h4>Cyber Crime Helpline</h4>
+              <p>Online fraud, UPI scam, ya banking dhokhadhadi hone par turant call karein.</p>
+              <button class="lc-btn hl-ask-btn" data-prompt="Online UPI fraud hone par 1930 aur cybercrime.gov.in par complaint kaise karein?">Ask AI Guide →</button>
+            </div>
+            <div class="helpline-card">
+              <div class="hl-num">14555</div>
+              <h4>Ayushman Bharat (PM-JAY)</h4>
+              <p>₹5 Lakh free hospital ilaj aur Golden Card status ki jankari ke liye.</p>
+              <button class="lc-btn hl-ask-btn" data-prompt="Ayushman Bharat card aur 14555 helpline ke baare mein batayein">Ask AI Guide →</button>
+            </div>
+            <div class="helpline-card">
+              <div class="hl-num">155261</div>
+              <h4>PM-KISAN Helpline</h4>
+              <p>Kisan Samman Nidhi ₹6000 kist, e-KYC, ya Aadhaar seeding problem ke liye.</p>
+              <button class="lc-btn hl-ask-btn" data-prompt="PM Kisan ki kist ruk gayi hai to kya karein?">Ask AI Guide →</button>
+            </div>
+            <div class="helpline-card">
+              <div class="hl-num">181</div>
+              <h4>Women Helpline</h4>
+              <p>Mahilaon ki suraksha, kanooni madad aur emergency sahayata (24x7).</p>
+              <button class="lc-btn hl-ask-btn" data-prompt="Women helpline 181 aur mahila suraksha yojanaon ke baare mein batayein">Ask AI Guide →</button>
+            </div>
+            <div class="helpline-card">
+              <div class="hl-num">1098</div>
+              <h4>Childline India</h4>
+              <p>Bachon ki suraksha, shiksha aur emergency madad ke liye 24x7 toll-free.</p>
+              <button class="lc-btn hl-ask-btn" data-prompt="Childline 1098 kaise kaam karta hai?">Ask AI Guide →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── SETTINGS VIEW ─── -->
+      <section class="view" id="view-settings">
+        <div class="content-page">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Settings</h2>
+              <p class="page-sub">Voice aur application preferences customize karein</p>
+            </div>
+          </div>
+          <div class="settings-grid">
+
+            <div class="settings-card">
+              <h3 class="settings-card-title">🔊 Voice Settings</h3>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <label for="rateSlider">Speech Rate</label>
+                  <span class="setting-desc">Bolne ki raftaar adjust karein</span>
+                </div>
+                <div class="setting-ctrl">
+                  <input type="range" id="rateSlider" min="0.7" max="1.5" step="0.1" value="1.0">
+                  <span class="slider-val" id="rateVal">1.0×</span>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <label for="pitchSlider">Voice Pitch</label>
+                  <span class="setting-desc">Awaaz ki pitch adjust karein</span>
+                </div>
+                <div class="setting-ctrl">
+                  <input type="range" id="pitchSlider" min="0.8" max="1.4" step="0.1" value="1.0">
+                  <span class="slider-val" id="pitchVal">1.0</span>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <label for="autoVoiceToggle">Auto-Play Voice</label>
+                  <span class="setting-desc">AI responses automatically sunein</span>
+                </div>
+                <div class="setting-ctrl">
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="autoVoiceToggle" checked>
+                    <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  </label>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <label for="voiceDropdown">Preferred Voice</label>
+                  <span class="setting-desc">Browser voice select karein</span>
+                </div>
+                <div class="setting-ctrl">
+                  <select id="voiceDropdown" class="settings-select">
+                    <option value="auto">Auto (Best Indian Voice)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <h3 class="settings-card-title">🤖 AI & Backend Status</h3>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <label>Backend Connection</label>
+                  <span class="setting-desc">FastAPI server ka status</span>
+                </div>
+                <div class="setting-ctrl" style="gap:.5rem">
+                  <div class="status-indicator" id="backendStatusDot"></div>
+                  <span id="backendStatusText" style="font-size:.85rem">Checking...</span>
+                  <button class="mini-btn" id="recheckBtn">Re-check</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-label">
+                  <label for="customKey">Custom API Key (Optional)</label>
+                  <span class="setting-desc">Temporary key for this session</span>
+                </div>
+                <div class="setting-ctrl" style="gap:.5rem">
+                  <input type="password" id="customKey" placeholder="AIzaSy..." class="settings-input">
+                  <button class="mini-btn" id="saveKeyBtn">Save</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <h3 class="settings-card-title">🌐 Language Preferences</h3>
+              <div class="lang-cards-grid">
+                <div class="lang-card active" data-lc="hi">
+                  <div class="lc-flag">🇮🇳</div>
+                  <div class="lc-name">हिन्दी</div>
+                  <div class="lc-desc">Hindi (Devanagari)</div>
+                  <button class="lc-btn select-lang-btn" data-lang="hi">Select</button>
+                </div>
+                <div class="lang-card" data-lc="hinglish">
+                  <div class="lc-flag">🇮🇳</div>
+                  <div class="lc-name">Hinglish</div>
+                  <div class="lc-desc">Roman Hindi Mix</div>
+                  <button class="lc-btn select-lang-btn" data-lang="hinglish">Select</button>
+                </div>
+                <div class="lang-card" data-lc="en">
+                  <div class="lc-flag">🌐</div>
+                  <div class="lc-name">English</div>
+                  <div class="lc-desc">Indian English</div>
+                  <button class="lc-btn select-lang-btn" data-lang="en">Select</button>
+                </div>
+                <div class="lang-card" data-lc="bho">
+                  <div class="lc-flag">🇮🇳</div>
+                  <div class="lc-name">भोजपुरी</div>
+                  <div class="lc-desc">Bhojpuri Regional</div>
+                  <button class="lc-btn select-lang-btn" data-lang="bho">Select</button>
+                </div>
+                <div class="lang-card" data-lc="bn">
+                  <div class="lc-flag">🇮🇳</div>
+                  <div class="lc-name">বাংলা</div>
+                  <div class="lc-desc">Bengali (bn-IN)</div>
+                  <button class="lc-btn select-lang-btn" data-lang="bn">Select</button>
+                </div>
+                <div class="lang-card" data-lc="mr">
+                  <div class="lc-flag">🇮🇳</div>
+                  <div class="lc-name">मराठी</div>
+                  <div class="lc-desc">Marathi (mr-IN)</div>
+                  <button class="lc-btn select-lang-btn" data-lang="mr">Select</button>
+                </div>
+                <div class="lang-card" data-lc="ta">
+                  <div class="lc-flag">🇮🇳</div>
+                  <div class="lc-name">தமிழ்</div>
+                  <div class="lc-desc">Tamil (ta-IN)</div>
+                  <button class="lc-btn select-lang-btn" data-lang="ta">Select</button>
+                </div>
+                <div class="lang-card" data-lc="te">
+                  <div class="lc-flag">🇮🇳</div>
+                  <div class="lc-name">తెలుగు</div>
+                  <div class="lc-desc">Telugu (te-IN)</div>
+                  <button class="lc-btn select-lang-btn" data-lang="te">Select</button>
+                </div>
+                <div class="lang-card" data-lc="gu">
+                  <div class="lc-flag">🇮🇳</div>
+                  <div class="lc-name">ગુજરાતી</div>
+                  <div class="lc-desc">Gujarati (gu-IN)</div>
+                  <button class="lc-btn select-lang-btn" data-lang="gu">Select</button>
+                </div>
+                <div class="lang-card" data-lc="kn">
+                  <div class="lc-flag">🇮🇳</div>
+                  <div class="lc-name">ಕನ್ನಡ</div>
+                  <div class="lc-desc">Kannada (kn-IN)</div>
+                  <button class="lc-btn select-lang-btn" data-lang="kn">Select</button>
+                </div>
+                <div class="lang-card" data-lc="ml">
+                  <div class="lc-flag">🇮🇳</div>
+                  <div class="lc-name">മലയാളം</div>
+                  <div class="lc-desc">Malayalam (ml-IN)</div>
+                  <button class="lc-btn select-lang-btn" data-lang="ml">Select</button>
+                </div>
+                <div class="lang-card" data-lc="pa">
+                  <div class="lc-flag">🇮🇳</div>
+                  <div class="lc-name">ਪੰਜਾਬੀ</div>
+                  <div class="lc-desc">Punjabi (pa-IN)</div>
+                  <button class="lc-btn select-lang-btn" data-lang="pa">Select</button>
+                </div>
+                <div class="lang-card" data-lc="or">
+                  <div class="lc-flag">🇮🇳</div>
+                  <div class="lc-name">ଓଡ଼ିଆ</div>
+                  <div class="lc-desc">Odia (or-IN)</div>
+                  <button class="lc-btn select-lang-btn" data-lang="or">Select</button>
+                </div>
+                <div class="lang-card" data-lc="ur">
+                  <div class="lc-flag">🇮🇳</div>
+                  <div class="lc-name">اردو</div>
+                  <div class="lc-desc">Urdu (ur-IN)</div>
+                  <button class="lc-btn select-lang-btn" data-lang="ur">Select</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── ABOUT VIEW ─── -->
+      <section class="view" id="view-about">
+        <div class="content-page">
+          <div class="about-hero">
+            <div class="about-logo-wrap">
+              <svg viewBox="0 0 60 60" fill="none" width="60" height="60">
+                <rect width="60" height="60" rx="16" fill="url(#lg3)"/>
+                <path d="M30 12c-3.3 0-6 2.7-6 6v11c0 3.3 2.7 6 6 6s6-2.7 6-6V18c0-3.3-2.7-6-6-6z" fill="white"/>
+                <path d="M20 27c0 5.5 4.5 10 10 10s10-4.5 10-10" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="30" y1="37" x2="30" y2="45" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="45" x2="38" y2="45" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                <defs><linearGradient id="lg3" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#6366F1"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h2 class="about-title">Voice Saathi</h2>
+            <p class="about-tagline">आवाज़ आपकी, साथी हमारा 🇮🇳</p>
+            <p class="about-desc">An AI-powered voice assistant built specifically for the people of India. Speak in your language, get answers to your most important questions — from scholarships and farming to healthcare and jobs.</p>
+          </div>
+
+          <div class="pitch-grid">
+            <div class="pitch-card">
+              <div class="pitch-tag">THE CHALLENGE</div>
+              <h4>Digital &amp; Language Barrier</h4>
+              <p>Millions of citizens struggle to navigate complex English-first government portals for scholarships, healthcare, and farming benefits.</p>
+            </div>
+            <div class="pitch-card">
+              <div class="pitch-tag">OUR SOLUTION</div>
+              <h4>Voice-First Multilingual AI</h4>
+              <p>Speak naturally in Hindi, Hinglish, English, or Bhojpuri to receive step-by-step guidance backed by official <code>.gov.in</code> portals.</p>
+            </div>
+          </div>
+
+          <div class="arch-flow">
+            <div class="arch-step"><span>🎙️</span><strong>Web Speech STT</strong><small>Voice Capture</small></div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-step"><span>⚡</span><strong>FastAPI + SQLite</strong><small>REST &amp; Memory</small></div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-step"><span>🧠</span><strong>Gemini + Knowledge</strong><small>Verified AI</small></div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-step"><span>🔊</span><strong>Indian TTS</strong><small>Voice Playback</small></div>
+          </div>
+
+          <div class="about-features-grid">
+            <div class="about-card"><div class="ac-icon">🎙️</div><h4>Voice-First AI</h4><p>Native Web Speech API for real-time speech-to-text and natural Indian language TTS.</p></div>
+            <div class="about-card"><div class="ac-icon">🛡️</div><h4>Verified Information</h4><p>Zero fake schemes. All guidance points to official .gov.in portals like scholarships.gov.in, pmkisan.gov.in.</p></div>
+            <div class="about-card"><div class="ac-icon">🌐</div><h4>Multilingual</h4><p>Communicates in Hindi, Hinglish, English and Bhojpuri naturally.</p></div>
+            <div class="about-card"><div class="ac-icon">⚡</div><h4>Powered by Gemini</h4><p>Google's latest Gemini AI model for intelligent, context-aware, multi-turn conversations.</p></div>
+          </div>
+
+          <div class="audience-section">
+            <h3>Who We Help</h3>
+            <div class="audience-grid">
+              <div class="audience-item"><span>🎓</span><div><strong>Students & Job Seekers</strong><p>NSP scholarships, interview prep, career guidance</p></div></div>
+              <div class="audience-item"><span>🌾</span><div><strong>Farmers (Kisan)</strong><p>PM-KISAN ₹6000, e-KYC, PMFBY crop insurance</p></div></div>
+              <div class="audience-item"><span>👵</span><div><strong>Senior Citizens</strong><p>Ayushman Bharat ₹5 Lakh, APY pension, Jeevan Pramaan</p></div></div>
+              <div class="audience-item"><span>🏪</span><div><strong>Small Shopkeepers</strong><p>PM SVANidhi loan, Mudra, Udyam MSME registration</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ═══ MIC PERMISSION MODAL ═══ -->
+  <div class="modal-overlay" id="micModal" style="display:none">
+    <div class="modal-card">
+      <div class="modal-icon">⚠️</div>
+      <h3>Microphone Access Required</h3>
+      <p>Voice Saathi ko voice chat ke liye microphone access chahiye.</p>
+      <div class="modal-steps">
+        <strong>Allow kaise karein:</strong>
+        <ol>
+          <li>Browser address bar mein lock icon click karein</li>
+          <li>Microphone → Allow set karein</li>
+          <li>Page reload karein aur dobara try karein</li>
+        </ol>
+      </div>
+      <button class="modal-btn" id="closeMicModal">Samajh Gaya ✓</button>
+    </div>
+  </div>
+
+  <!-- ═══ TOAST ═══ -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="script.js?v=5"></script>
+</body>
+</html>

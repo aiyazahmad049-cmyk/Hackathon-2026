@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E40AF" />
+      <stop offset="50%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+    <linearGradient id="saffronGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9933" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Circular Base -->
+  <circle cx="100" cy="100" r="90" fill="url(#bgGrad)" />
+  
+  <!-- Outer subtle soundwave rings -->
+  <circle cx="100" cy="100" r="82" fill="none" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="2" />
+  <circle cx="100" cy="100" r="74" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2" />
+
+  <!-- Saffron & Green Accent Arcs (Tricolor homage) -->
+  <path d="M 40 40 A 85 85 0 0 1 160 40" fill="none" stroke="url(#saffronGrad)" stroke-width="5" stroke-linecap="round" />
+  <path d="M 40 160 A 85 85 0 0 0 160 160" fill="none" stroke="url(#greenGrad)" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Central Microphone Base -->
+  <rect x="84" y="58" width="32" height="52" rx="16" fill="#FFFFFF" filter="url(#glow)" />
+  
+  <!-- Mic Stand Arc -->
+  <path d="M 72 88 A 28 28 0 0 0 128 88" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+  
+  <!-- Mic Stand Pole and Base -->
+  <line x1="100" y1="116" x2="100" y2="136" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+  <line x1="80" y1="136" x2="120" y2="136" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+
+  <!-- Voice Soundwave Bars Left & Right -->
+  <!-- Left sound bars -->
+  <line x1="56" y1="90" x2="56" y2="100" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.8" />
+  <line x1="44" y1="84" x2="44" y2="106" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.6" />
+  <line x1="32" y1="92" x2="32" y2="98" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.4" />
+
+  <!-- Right sound bars -->
+  <line x1="144" y1="90" x2="144" y2="100" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.8" />
+  <line x1="156" y1="84" x2="156" y2="106" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.6" />
+  <line x1="168" y1="92" x2="168" y2="98" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.4" />
+</svg>
